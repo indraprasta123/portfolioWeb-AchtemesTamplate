@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Form Kirim Pesan ke WhatsApp</title>
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+        background: #f5f5f5;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+
+      .contact-form {
+        background: #fff;
+        padding: 25px 30px;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        max-width: 400px;
+      }
+
+      .contact-form h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #333;
+      }
+
+      .form-group {
+        margin-bottom: 15px;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: 500;
+        color: #444;
+      }
+
+      .form-group input,
+      .form-group textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 14px;
+        outline: none;
+        transition: 0.3s;
+      }
+
+      .form-group input:focus,
+      .form-group textarea:focus {
+        border-color: #25d366;
+      }
+
+      .btn-send {
+        background-color: #25d366;
+        color: white;
+        border: none;
+        width: 100%;
+        padding: 12px;
+        font-size: 16px;
+        font-weight: 600;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .btn-send:hover {
+        background-color: #1ebc59;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="contact-form">
+      <h2>Kirim Pesan</h2>
+      <div class="form-group">
+        <label for="name">Nama</label>
+        <input type="text" id="name" placeholder="Masukkan nama Anda" />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="Masukkan email Anda" />
+      </div>
+
+      <div class="form-group">
+        <label for="subject">Subjek</label>
+        <input type="text" id="subject" placeholder="Masukkan subjek pesan" />
+      </div>
+
+      <div class="form-group">
+        <label for="message">Pesan Anda</label>
+        <textarea
+          id="message"
+          rows="4"
+          placeholder="Tulis pesan Anda di sini..."
+        ></textarea>
+      </div>
+
+      <button class="btn-send" onclick="sendToWhatsApp()">
+        Send via WhatsApp
+      </button>
+    </div>
+
+    <script>
+      function sendToWhatsApp() {
+        const name = document.getElementById("name").value;
+        const email = document.getElementById("email").value;
+        const subject = document.getElementById("subject").value;
+        const message = document.getElementById("message").value;
+
+        // Nomor WhatsApp tujuan (ganti dengan nomormu)
+        const phoneNumber = "6285740529930"; // contoh: 6281234567890
+
+        if (!name || !email || !subject || !message) {
+          alert("Harap isi semua field terlebih dahulu!");
+          return;
+        }
+
+        // Format pesan
+        const text = `Halo, saya ${name}%0AEmail: ${email}%0ASubjek: ${subject}%0A%0APesan:%0A${message}`;
+
+        // Buka WhatsApp
+        const url = `https://wa.me/${phoneNumber}?text=${text}`;
+        window.open(url, "_blank");
+      }
+    </script>
+  </body>
+</html>
